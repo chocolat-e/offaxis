@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OFF AXIS</title>
+<meta name="claude:search" content="OFF AXIS is a 3D browser game where the camera is the gameplay. A one-eyed skater rides a broken line; turn the view until two pieces look joined and they really join. The lens slams between a flat 1.3 degree view and 110 degree close-ups, cutting on the beat with flashes. In between, roll to the underside of the line, jump, and balance on rails with A, D and Space. Five giant bosses, each fought its own way: kick shots back, chain combos, ride them, shove them over. Perspective puzzle, skating, boss fights, risograph look.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="title">
+<canvas id="c" tabindex="-1" aria-label="OFF AXIS game view"></canvas>
+
+<div id="hud" class="layer" hidden>
+  <div id="pts"><b id="score">0</b><b id="streak"></b></div>
+  <div id="lens_"><span id="fov">90°</span><div><i id="lens"></i></div></div>
+  <button id="pbtn" aria-label="Pause"></button>
+  <div id="lives" role="img"></div>
+  <div id="boss" hidden><b id="bname"></b><div id="bhp"></div></div>
+  <div id="call"></div>
+  <div id="low"><div id="trk"></div><div id="meter" hidden><b id="ma">A</b><div><i id="mi"></i></div><b id="md">D</b></div><p id="tell" hidden></p><div id="tbar" hidden><i id="tfill"></i></div></div>
+  <div id="hint" hidden><b id="hk"></b><span id="ht"></span></div>
+  <div id="world" hidden><b id="wn"></b><span id="wr"></span></div>
+  <div id="card" hidden><b id="cn"></b><span id="cl"></span></div>
+</div>
+
+<main id="title" class="layer" hidden>
+  <h1 class="sr">OFF AXIS</h1>
+  <p id="thint"></p>
+  <div class="row"><button id="go" class="go">Play</button><div class="opts" data-opts></div></div>
+  <p class="warn">Fast camera and flashing images. If you are sensitive to flashing light, set Flash to Off.</p>
+</main>
+
+<div id="pause" class="layer" hidden>
+  <h2>Paused</h2>
+  <button id="res" class="go">Resume</button>
+  <p><kbd>A</kbd> <kbd>D</kbd> turn the view, roll under the line, keep balance &nbsp; <kbd>Space</kbd> jump</p>
+  <div class="opts" data-opts></div>
+  <div class="opts"><button id="again">Start over</button><button id="quit">Title screen</button></div>
+</div>
+
+<div id="end" class="layer" hidden>
+  <h2 id="rank"></h2>
+  <p id="best"></p>
+  <table id="stats"></table>
+  <div class="row"><button id="cont" class="go"></button><button id="retry" class="go alt">New run</button><button id="home" class="go alt">Title</button></div>
+</div>
+
+<div id="load"><b>OFF AXIS</b></div>
+
+<script src="lib/three.min.js"></script>
+<script src="js/engine/core.js"></script>
+<script src="js/engine/print.js"></script>
+<script src="js/world/track.js"></script>
+<script src="js/world/skater.js"></script>
+<script src="js/world/boss.js"></script>
+<script src="js/engine/camera.js"></script>
+<script src="js/engine/audio.js"></script>
+<script src="js/game/game.js"></script>
+<script src="js/game/moves.js"></script>
+<script src="js/game/fight.js"></script>
+<script src="js/game/ui.js"></script>
+</body>
+</html>
